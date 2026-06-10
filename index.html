@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AutoCAD Master Suite · Dr Matari Zakaria</title>
+  <meta name="description" content="Formation complète AutoCAD, béton armé et RPA. Vidéos, quiz, flashcards, documents et achat du livre officiel.">
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0a0f1c;
+      --bg-card: #111827;
+      --bg-side: #0f172a;
+      --border: #1e2a3e;
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --primary-light: #ffb27a;
+      --text: #f1f5f9;
+      --text-dim: #94a3b8;
+      --success: #22c55e;
+      --error: #ef4444;
+      --gold: #fbbf24;
+      --radius: 24px;
+      --shadow: 0 25px 40px -12px rgba(0,0,0,0.6);
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0f172a, #030712);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1e293b; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    /* Layout principal */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      transition: transform 0.25s ease;
+      z-index: 100;
+      padding: 24px 18px;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 28px 32px;
+    }
+
+    /* Logo */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    /* Navigation */
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 6px 0;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .nav-item i {
+      width: 24px;
+      font-size: 1.2rem;
+    }
+
+    .nav-item:hover {
+      background: rgba(249, 115, 22, 0.12);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.2), transparent);
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Profil utilisateur */
+    .profile-card {
+      margin-top: 40px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      background: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .xp-bar {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: rgba(249, 115, 22, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -8px var(--primary);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cartes & grilles */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    /* Vidéos */
+    .video-card {
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .video-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .video-frame {
+      aspect-ratio: 16/9;
+      background: black;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Commandes */
+    .cmd-card {
+      background: #0f172a;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-bottom: 10px;
+    }
+
+    .cmd-card:hover {
+      background: #1e293b;
+      transform: translateX(6px);
+    }
+
+    /* Quiz */
+    .opt {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .opt.selected {
+      border-color: var(--primary);
+      background: rgba(249, 115, 22, 0.2);
+    }
+
+    .opt.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .opt.wrong {
+      border-color: var(--error);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Flashcards */
+    .flash-card {
+      perspective: 1200px;
+      min-height: 300px;
+      cursor: pointer;
+    }
+
+    .flash-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      border-radius: 28px;
+    }
+
+    .flipped .flash-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flash-front, .flash-back {
+      position: absolute;
+      width: 100%;
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-sizing: border-box;
+    }
+
+    .flash-back {
+      transform: rotateY(180deg);
+      background: #111827;
+    }
+
+    /* Boutique */
+    .price-tag {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Toasts */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      border-left: 5px solid var(--primary);
+      padding: 12px 24px;
+      border-radius: 40px;
+      z-index: 1000;
+      animation: slideIn 0.2s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+      font-weight: 500;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 18px;
+      }
+      .menu-btn {
+        display: flex;
+      }
+    }
+
+    .menu-btn {
+      display: none;
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 102;
+      background: var(--primary);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.4rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px black;
+    }
+
+    .badge {
+      background: var(--primary);
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .text-dim {
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-drafting-compass"></i></div>
+      <div class="logo-text">AutoCAD Master<br><small>Dr Matari Zakaria</small></div>
+    </div>
+    <nav>
+      <div class="nav-item active" data-page="dashboard"><i class="fas fa-chart-line"></i> Tableau de bord</div>
+      <div class="nav-item" data-page="videos"><i class="fas fa-play-circle"></i> Vidéos du cours</div>
+      <div class="nav-item" data-page="atelier"><i class="fas fa-keyboard"></i> Atelier commandes</div>
+      <div class="nav-item" data-page="ressources"><i class="fas fa-download"></i> Ressources PDF</div>
+      <div class="nav-item" data-page="quiz"><i class="fas fa-question-circle"></i> Quiz interactif</div>
+      <div class="nav-item" data-page="flashcards"><i class="fas fa-layer-group"></i> Flashcards</div>
+      <div class="nav-item" data-page="assistant"><i class="fas fa-robot"></i> Assistant technique</div>
+      <div class="nav-item" data-page="boutique"><i class="fas fa-shopping-cart"></i> Acheter le livre</div>
+    </nav>
+    <div class="profile-card">
+      <div class="avatar">📐</div>
+      <div><strong id="userName">Ingénieur BTP</strong></div>
+      <div>Niveau <span id="level">1</span> · <span id="rank">Apprenti</span></div>
+      <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      <div><span id="xpPoints">0</span> XP</div>
+      <button class="btn-ghost" id="editNameBtn" style="margin-top: 14px;"><i class="fas fa-user-pen"></i> Modifier le nom</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- DASHBOARD -->
+    <div class="page active" id="dashboard">
+      <h1 style="font-size: 2rem; margin-bottom: 12px;">📐 Maîtrisez AutoCAD & le béton armé</h1>
+      <p class="text-dim" style="margin-bottom: 32px;">Vidéos, quiz, flashcards, documents officiels et assistant IA. Progressez à votre rythme.</p>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-video" style="font-size: 2rem; color: var(--primary);"></i><h3>7 vidéos complètes</h3><p>De la lecture des plans au ferraillage selon RPA.</p></div>
+        <div class="card"><i class="fas fa-file-pdf" style="font-size: 2rem; color: var(--primary);"></i><h3>PDF & exercices</h3><p>Annales, corrigés, fiches mémo à télécharger.</p></div>
+        <div class="card"><i class="fas fa-brain" style="font-size: 2rem; color: var(--primary);"></i><h3>Quiz + Flashcards</h3><p>Testez vos connaissances et gagnez des XP.</p></div>
+      </div>
+      <div class="card" style="background: linear-gradient(135deg, #f9731622, #0f172a); border-left: 4px solid var(--primary);">
+        <h2><i class="fas fa-book-open"></i> Offre exclusive</h2>
+        <p>Le livre "Les éléments structuraux sur AutoCAD" (version PDF ou physique) + accès privilégié à des ressources supplémentaires.</p>
+        <button class="btn-primary" id="shopBtnFromDash"><i class="fas fa-tag"></i> Voir l'offre</button>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="page" id="videos">
+      <h2><i class="fas fa-play-circle"></i> Série officielle (Dr Matari)</h2>
+      <div class="grid-2" id="videoGrid"></div>
+    </div>
+
+    <!-- ATELIER COMMANDES -->
+    <div class="page" id="atelier">
+      <h2>⌨️ Atelier des commandes AutoCAD</h2>
+      <div class="card">
+        <input type="text" id="cmdSearch" class="btn-ghost" style="width:100%; padding: 12px; margin-bottom: 16px;" placeholder="Rechercher une commande (LINE, TRIM, OFFSET, ...)">
+        <div id="cmdResult" class="text-dim" style="margin-bottom: 16px;"></div>
+        <h3>📌 Bibliothèque complète</h3>
+        <div id="cmdList"></div>
+      </div>
+    </div>
+
+    <!-- RESSOURCES PDF -->
+    <div class="page" id="ressources">
+      <h2><i class="fas fa-download"></i> Documents et exercices à télécharger</h2>
+      <div class="grid-2" id="ressourcesList"></div>
+      <div class="card text-dim"><i class="fas fa-info-circle"></i> Cliquez sur "Télécharger" pour enregistrer le fichier. Les documents sont hébergés avec le site.</div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="page" id="quiz">
+      <h2><i class="fas fa-question-circle"></i> Quiz dynamique</h2>
+      <div class="card">
+        <div style="height: 8px; background: #1e293b; border-radius: 10px; margin-bottom: 20px; overflow:hidden;"><div id="quizFill" style="width:0%; height:100%; background: var(--primary);"></div></div>
+        <div><span class="badge" id="qCat">Catégorie</span> <span id="qIndex" class="text-dim" style="float: right;"></span></div>
+        <p id="qText" style="font-weight: 600; font-size: 1.2rem; margin: 20px 0;"></p>
+        <div id="qOptions"></div>
+        <div id="qExplain" style="background:#0f172a; border-radius: 16px; padding: 14px; margin: 16px 0;"></div>
+        <div style="display: flex; gap: 12px; justify-content: space-between;">
+          <button id="prevQ" class="btn-ghost">◀ Précédent</button>
+          <button id="submitQ" class="btn-primary">Valider</button>
+          <button id="nextQ" class="btn-ghost">Suivant ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="page" id="flashcards">
+      <h2>📇 Flashcards – Mémorisation active</h2>
+      <div class="flash-card" id="flashcardEl">
+        <div class="flash-inner">
+          <div class="flash-front"><div id="flashFront"></div><div class="text-dim" style="margin-top: 20px;">👆 Cliquez pour voir la réponse</div></div>
+          <div class="flash-back"><div id="flashBack"></div><div id="flashRef" class="text-dim" style="margin-top: 20px;"></div></div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; justify-content: center; margin-top: 32px;">
+        <button id="prevFlash" class="btn-ghost"><i class="fas fa-arrow-left"></i> Précédent</button>
+        <button id="nextFlash" class="btn-ghost">Suivant <i class="fas fa-arrow-right"></i></button>
+        <button id="rateFlash" class="btn-primary"><i class="fas fa-star"></i> J'ai retenu (+10 XP)</button>
+      </div>
+    </div>
+
+    <!-- ASSISTANT IA -->
+    <div class="page" id="assistant">
+      <h2><i class="fas fa-robot"></i> Assistant technique intelligent</h2>
+      <div class="card">
+        <textarea id="aiQuestion" rows="3" style="width:100%; background:#0f172a; border:1px solid var(--border); border-radius: 20px; padding: 14px; color: white; resize: vertical;" placeholder="Posez votre question : espacement des cadres, commande OFFSET, enrobage, recouvrement, échelle..."></textarea>
+        <button id="askAi" class="btn-primary" style="margin-top: 16px;"><i class="fas fa-paper-plane"></i> Interroger l'assistant</button>
+        <div id="aiResponse" style="margin-top: 20px; background: #0f172a; border-radius: 20px; padding: 18px;"></div>
+        <p class="text-dim" style="margin-top: 12px; font-size:0.85rem;">✅ Réponses basées sur les normes RPA et le cours du Dr Matari.</p>
+      </div>
+    </div>
+
+    <!-- BOUTIQUE / ACHAT LIVRE -->
+    <div class="page" id="boutique">
+      <h2><i class="fas fa-shopping-cart"></i> Obtenez le livre officiel</h2>
+      <div class="card" style="text-align: center;">
+        <i class="fas fa-book" style="font-size: 4rem; color: var(--gold);"></i>
+        <h3 style="margin-top: 12px;">Les éléments structuraux sur AutoCAD</h3>
+        <p>Par Dr Matari Zakaria · 240 pages · conforme aux normes RPA · plus de 150 schémas et exercices.</p>
+        <div class="price-tag">25€ (PDF) / 45€ (Physique + livraison)</div>
+        <!-- Formulaire PayPal - Remplacez YOUR_BUTTON_ID_HERE par votre véritable ID PayPal -->
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin-top: 20px;">
+          <input type="hidden" name="cmd" value="_s-xclick">
+          <input type="hidden" name="hosted_button_id" value="YOUR_BUTTON_ID_HERE">
+          <button type="submit" class="btn-primary" style="padding: 14px 36px; font-size: 1.1rem;"><i class="fab fa-paypal"></i> Acheter maintenant</button>
+        </form>
+        <p class="text-dim" style="margin-top: 20px;">Paiement sécurisé · Reçu immédiat · Expédition mondiale (pour la version physique).</p>
+        <hr style="margin: 24px 0; border-color: var(--border);">
+        <p>📧 Pour tout autre mode de paiement (virement, chèque) : <strong>contact@autocad-master.com</strong></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ----------------------------- DONNÉES STATIQUES -----------------------------
+  const VIDEOS = [
+    { id: "sgrioOmynfA", title: "Lecture des plans & mise en place", theme: "Introduction" },
+    { id: "LsmmzFWxlbc", title: "Poteaux et axes", theme: "Poteaux" },
+    { id: "jpfK_UAnnJ8", title: "Poutres & poutrelles", theme: "Poutres" },
+    { id: "4UhPROg6W_c", title: "Balcons & dalles pleines", theme: "Balcons" },
+    { id: "D7SPj8P6QHI", title: "Coupes, échelles & cotations", theme: "Coupes" },
+    { id: "ZF-S5HQuc-Y", title: "Ferraillage complet", theme: "Ferraillage" }
+  ];
+
+  const COMMANDS = [
+    ["LINE","L","Dessin","Trace des segments droits."],
+    ["PLINE","PL","Dessin","Polyligne 2D (segments + arcs)."],
+    ["CIRCLE","C","Dessin","Cercle par centre+rayon."],
+    ["TRIM","TR","Modification","Coupe des objets jusqu'à une limite."],
+    ["EXTEND","EX","Modification","Prolonge des objets."],
+    ["OFFSET","O","Modification","Décale une entité parallèlement."],
+    ["MIRROR","MI","Modification","Symétrie miroir."],
+    ["ARRAY","AR","Modification","Réseau rectangulaire ou polaire."],
+    ["HATCH","H","Habillage","Remplissage hachuré (béton, acier)."],
+    ["LAYER","LA","Organisation","Gestionnaire des calques."],
+    ["DIMLINEAR","DLI","Cotation","Cote linéaire horizontale/verticale."],
+    ["DIMALIGNED","DAL","Cotation","Cote alignée sur l'objet."],
+    ["BLOCK","B","Bloc","Crée un bloc réutilisable."],
+    ["MATCHPROP","MA","Propriétés","Copie les propriétés d'un objet."]
+  ];
+
+  const QUIZ = [
+    { cat: "Calques", q: "Comment créer un nouveau calque dans AutoCAD ?", o: ["Commande LAYER (LA)", "Commande LINE", "CTRL+N", "Menu Fichier"], c: 0, e: "LA ouvre le gestionnaire des calques.", r: "Ch.1" },
+    { cat: "Poteaux", q: "Quelle touche active le mode ORTHO (tracé horizontal/vertical) ?", o: ["F8", "F3", "F10", "F7"], c: 0, e: "F8 bascule le mode orthogonal.", r: "Ch.2" },
+    { cat: "Poutres", q: "Commande pour décaler une ligne à distance donnée :", o: ["OFFSET", "TRIM", "MOVE", "COPY"], c: 0, e: "OFFSET crée une copie parallèle.", r: "Ch.7" },
+    { cat: "Ferraillage", q: "Comment représente-t-on une barre d'armature coupée (vue en coupe) ?", o: ["Cercle plein", "Ligne", "Hachure", "Rectangle"], c: 0, e: "Une barre coupée apparaît comme un cercle.", r: "Ch.13" },
+    { cat: "RPA", q: "Espacement maximal des cadres en zone nodale selon le RPA ?", o: ["10 cm", "15 cm", "20 cm", "25 cm"], c: 0, e: "RPA 99/2003 : 10 cm en zone nodale.", r: "Annexe RPA" },
+    { cat: "Échelles", q: "Pour passer d'une échelle 1/20 à 1/50, quel facteur de multiplication ?", o: ["0,4", "2,5", "2", "0,2"], c: 0, e: "20/50 = 0,4", r: "Ch.11" }
+  ];
+
+  const FLASHCARDS = [
+    { q: "Raccourci pour activer ORTHO ?", a: "F8", e: "Force le tracé horizontal/vertical." },
+    { q: "Commande pour couper un objet ?", a: "TRIM (TR)", e: "Ajuste jusqu'à une arête." },
+    { q: "Enrobage minimal des armatures (conditions courantes) ?", a: "3 cm", e: "Selon BAEL / RPA." },
+    { q: "Barre d'acier coupée en coupe transversale : aspect ?", a: "Cercle", e: "Représentation normalisée." },
+    { q: "Entraxe standard des poutrelles hourdis ?", a: "62,5 cm", e: "Selon le type de corps creux." },
+    { q: "Facteur d'échelle de 1/100 à 1/50 ?", a: "2", e: "On multiplie par 2." }
+  ];
+
+  const RESSOURCES = [
+    { name: "Cours complet AutoCAD (PDF)", file: "documents/cours_autocad.pdf", size: "4.2 MB" },
+    { name: "Exercices corrigés - Poutres et poteaux", file: "documents/exercices_poutres.pdf", size: "2.1 MB" },
+    { name: "Annales concours Magister (Dynamique des structures)", file: "documents/annales_magister.pdf", size: "3.8 MB" },
+    { name: "Fiche mémo RPA 2003 - Tableaux récapitulatifs", file: "documents/rpa_memo.pdf", size: "1.5 MB" }
+  ];
+
+  // ----------------------------- ÉTAT & PERSISTANCE -----------------------------
+  let xp = 0, level = 1, correctCount = 0;
+  let answers = {};        // index de question -> réponse donnée
+  let currentQIndex = 0, quizPool = [];
+  let flashIndex = 0, flashRated = {};
+  let userName = "Ingénieur BTP";
+
+  function loadData() {
+    const saved = localStorage.getItem("acms_pro");
+    if (saved) {
+      try {
+        const d = JSON.parse(saved);
+        xp = d.xp || 0;
+        level = d.level || 1;
+        correctCount = d.correctCount || 0;
+        answers = d.answers || {};
+        flashRated = d.flashRated || {};
+        userName = d.userName || "Ingénieur BTP";
+      } catch(e) {}
+    }
+    updateUI();
+  }
+
+  function saveData() {
+    localStorage.setItem("acms_pro", JSON.stringify({ xp, level, correctCount, answers, flashRated, userName }));
+  }
+
+  function addXP(amount) {
+    xp += amount;
+    const newLevel = Math.floor(xp / 800) + 1;
+    if (newLevel > level) {
+      level = newLevel;
+      toast(`🎉 Félicitations ! Niveau ${level} atteint`, "success");
+      canvasConfetti({ particleCount: 120, spread: 70 });
+    }
+    updateUI();
+    saveData();
+  }
+
+  function updateUI() {
+    document.getElementById("level").innerText = level;
+    document.getElementById("xpPoints").innerText = xp;
+    const percent = (xp % 800) / 8;
+    document.getElementById("xpFill").style.width = `${percent}%`;
+    document.getElementById("userName").innerText = userName;
+    const rank = level < 3 ? "Apprenti" : (level < 6 ? "Dessinateur" : "Expert CAO");
+    document.getElementById("rank").innerText = rank;
+  }
+
+  function toast(msg, type = "info") {
+    const toastDiv = document.createElement("div");
+    toastDiv.className = "toast";
+    const icon = type === "success" ? "✅" : (type === "error" ? "❌" : "ℹ️");
+    toastDiv.innerHTML = `${icon} ${msg}`;
+    document.body.appendChild(toastDiv);
+    setTimeout(() => toastDiv.remove(), 3200);
+  }
+
+  // ----------------------------- NAVIGATION -----------------------------
+  const pages = document.querySelectorAll(".page");
+  const navItems = document.querySelectorAll(".nav-item");
+  function showPage(pageId) {
+    pages.forEach(p => p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+    navItems.forEach(nav => nav.classList.remove("active"));
+    document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add("active");
+    if (pageId === "flashcards") renderFlashcard();
+    if (pageId === "quiz") initQuiz();
+    if (pageId === "ressources") renderRessources();
+    if (pageId === "atelier") renderCommands();
+  }
+
+  navItems.forEach(nav => nav.addEventListener("click", () => showPage(nav.dataset.page)));
+  document.getElementById("shopBtnFromDash")?.addEventListener("click", () => showPage("boutique"));
+  document.getElementById("editNameBtn")?.addEventListener("click", () => {
+    let newName = prompt("Entrez votre nom :", userName);
+    if (newName && newName.trim()) userName = newName.trim();
+    updateUI();
+    saveData();
+  });
+  document.getElementById("menuBtn")?.addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+
+  // ----------------------------- VIDÉOS -----------------------------
+  function renderVideos() {
+    const container = document.getElementById("videoGrid");
+    if (!container) return;
+    container.innerHTML = "";
+    VIDEOS.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.innerHTML = `
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe></div>
+        <div style="padding: 16px;"><strong>${v.title}</strong><p class="text-dim">${v.theme}</p><a href="https://youtu.be/${v.id}" target="_blank" style="color:var(--primary);"><i class="fab fa-youtube"></i> Ouvrir sur YouTube</a></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // ----------------------------- COMMANDES -----------------------------
+  function renderCommands() {
+    const listDiv = document.getElementById("cmdList");
+    if (!listDiv) return;
+    listDiv.innerHTML = "";
+    COMMANDS.forEach(cmd => {
+      const card = document.createElement("div");
+      card.className = "cmd-card";
+      card.innerHTML = `<strong>${cmd[0]}</strong> (${cmd[1]}) · ${cmd[2]}<br><small>${cmd[3]}</small>`;
+      card.onclick = () => {
+        document.getElementById("cmdResult").innerHTML = `<i class="fas fa-terminal"></i> <b>${cmd[0]}</b> : ${cmd[3]}<br>Raccourci : ${cmd[1]}`;
+      };
+      listDiv.appendChild(card);
+    });
+    const searchInput = document.getElementById("cmdSearch");
+    if (searchInput) {
+      searchInput.oninput = (e) => {
+        const val = e.target.value.toLowerCase();
+        document.querySelectorAll("#cmdList .cmd-card").forEach(c => {
+          c.style.display = c.innerText.toLowerCase().includes(val) ? "block" : "none";
+        });
+      };
+    }
+  }
+
+  // ----------------------------- RESSOURCES PDF (téléchargement) -----------------------------
+  function renderRessources() {
+    const grid = document.getElementById("ressourcesList");
+    if (!grid) return;
+    grid.innerHTML = "";
+    RESSOURCES.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <i class="fas fa-file-pdf" style="font-size: 2rem; color: var(--error);"></i>
+        <h3>${r.name}</h3>
+        <p class="text-dim">${r.size}</p>
+        <a href="${r.file}" download class="btn-ghost" style="display: inline-block; margin-top: 12px;"><i class="fas fa-download"></i> Télécharger</a>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ----------------------------- QUIZ -----------------------------
+  function initQuiz() {
+    quizPool = QUIZ.map((_, idx) => idx);
+    if (!answers[quizPool[0]]) currentQIndex = 0;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    if (!quizPool.length) return;
+    const idx = quizPool[currentQIndex];
+    const q = QUIZ[idx];
+    document.getElementById("qCat").innerText = q.cat;
+    document.getElementById("qText").innerText = q.q;
+    const optsDiv = document.getElementById("qOptions");
+    optsDiv.innerHTML = "";
+    q.o.forEach((opt, i) => {
+      const optDiv = document.createElement("div");
+      optDiv.className = "opt";
+      optDiv.innerHTML = `<span style="font-weight:600;">${String.fromCharCode(65+i)}.</span> ${opt}`;
+      optDiv.onclick = () => {
+        document.querySelectorAll("#qOptions .opt").forEach(o => o.classList.remove("selected"));
+        optDiv.classList.add("selected");
+        window._selected = i;
+      };
+      if (answers[idx] === i) optDiv.classList.add("selected");
+      optsDiv.appendChild(optDiv);
+    });
+    document.getElementById("qExplain").innerHTML = answers[idx] !== undefined ? `<strong>📘 Explication :</strong> ${q.e}<br><span class="text-dim">${q.r}</span>` : "";
+    const fillPercent = ((currentQIndex + 1) / quizPool.length) * 100;
+    document.getElementById("quizFill").style.width = `${fillPercent}%`;
+    document.getElementById("qIndex").innerHTML = `${currentQIndex+1} / ${quizPool.length}`;
+    window._selected = answers[idx];
+  }
+
+  document.getElementById("submitQ")?.addEventListener("click", () => {
+    const idx = quizPool[currentQIndex];
+    const q = QUIZ[idx];
+    if (answers[idx] !== undefined) {
+      toast("Déjà répondu à cette question", "info");
+      return;
+    }
+    const selected = window._selected;
+    if (selected === undefined) {
+      toast("Veuillez choisir une réponse", "error");
+      return;
+    }
+    answers[idx] = selected;
+    if (selected === q.c) {
+      correctCount++;
+      addXP(20);
+      toast("✅ Bonne réponse ! +20 XP", "success");
+      canvasConfetti({ particleCount: 70, spread: 55 });
+    } else {
+      addXP(5);
+      toast(`❌ Réponse incorrecte. La bonne réponse : ${q.o[q.c]}`, "error");
+    }
+    renderQuizQuestion();
+    saveData();
+  });
+
+  document.getElementById("nextQ")?.addEventListener("click", () => {
+    if (currentQIndex + 1 < quizPool.length) currentQIndex++;
+    renderQuizQuestion();
+  });
+  document.getElementById("prevQ")?.addEventListener("click", () => {
+    if (currentQIndex > 0) currentQIndex--;
+    renderQuizQuestion();
+  });
+
+  // ----------------------------- FLASHCARDS -----------------------------
+  function renderFlashcard() {
+    const f = FLASHCARDS[flashIndex];
+    document.getElementById("flashFront").innerHTML = `<h3>❓ ${f.q}</h3>`;
+    document.getElementById("flashBack").innerHTML = `<h3 style="color:var(--primary);">✅ ${f.a}</h3><p>${f.e}</p>`;
+    document.getElementById("flashRef").innerHTML = "Cliquez pour retourner";
+    document.getElementById("flashcardEl").classList.remove("flipped");
+  }
+
+  document.getElementById("flashcardEl")?.addEventListener("click", () => {
+    document.getElementById("flashcardEl").classList.toggle("flipped");
+  });
+  document.getElementById("nextFlash")?.addEventListener("click", () => {
+    flashIndex = (flashIndex + 1) % FLASHCARDS.length;
+    renderFlashcard();
+  });
+  document.getElementById("prevFlash")?.addEventListener("click", () => {
+    flashIndex = (flashIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+    renderFlashcard();
+  });
+  document.getElementById("rateFlash")?.addEventListener("click", () => {
+    if (!flashRated[flashIndex]) {
+      flashRated[flashIndex] = true;
+      addXP(10);
+      toast("+10 XP pour cette révision ! 🧠", "success");
+      saveData();
+    } else {
+      toast("Vous avez déjà gagné les XP pour cette carte", "info");
+    }
+  });
+
+  // ----------------------------- ASSISTANT IA (simulation intelligente) -----------------------------
+  const AI_DB = {
+    "cadre": "Espacement max des cadres en zone nodale (RPA) : 10 cm. En zone courante : 15 à 20 cm.",
+    "poteau": "Enrobage mini : 3 cm. Recouvrement des aciers longitudinaux : 40 à 50 fois le diamètre.",
+    "offset": "OFFSET (raccourci O) : permet de créer une copie parallèle à distance donnée.",
+    "ferraillage": "Barre coupée = cercle ; barre dans le plan de la coupe = trait continu.",
+    "echelle": "Pour passer de 1/20 à 1/50, multiplier par 0,4. De 1/100 à 1/50, multiplier par 2.",
+    "enrobage": "Enrobage mini : 3 cm pour environnement courant, 5 cm pour environnement agressif.",
+    "plancher": "Entraxe poutrelles hourdis : généralement 62,5 cm. Dalle pleine mini : 12 cm (RPA)."
+  };
+
+  document.getElementById("askAi")?.addEventListener("click", () => {
+    const question = document.getElementById("aiQuestion").value.toLowerCase();
+    let response = "Je n'ai pas trouvé de réponse précise. Essayez : commande, poteau, poutre, cadres, enrobage, échelle, ferraillage...";
+    for (let key in AI_DB) {
+      if (question.includes(key)) {
+        response = AI_DB[key];
+        break;
+      }
+    }
+    document.getElementById("aiResponse").innerHTML = `<i class="fas fa-microchip"></i> ${response}`;
+    addXP(2); // petite récompense pour l'interaction
+    saveData();
+  });
+
+  // ----------------------------- LANCEMENT -----------------------------
+  loadData();
+  renderVideos();
+  renderCommands();
+  renderRessources();
+  initQuiz();
+  renderFlashcard();
+  showPage("dashboard");
+</script>
+</body>
+</html>
